@@ -1,0 +1,368 @@
+:root {
+  color-scheme: dark;
+  --brand-red: #980600;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #700400;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+.page-wrap {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #700400;
+}
+
+.advent-page {
+  position: relative;
+  isolation: isolate;
+  width: min(100vw, 540px);
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  background: var(--brand-red);
+  contain: layout paint;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.calendar-animation {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  /* В исходном видео календарь занимает примерно 40–88% высоты.
+     Обрезаем красное поле видео и оставляем только календарь со снегом. */
+  clip-path: inset(39.5% 0 14.5% 0);
+  pointer-events: none;
+  background: transparent;
+}
+
+.snowfall-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: .88;
+  pointer-events: none;
+}
+
+.garland-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  height: 25%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Кевин вынесен из фоновой картинки в самостоятельный PNG-слой.
+   Он располагается поверх календаря, снега и CTA; пропорции не искажаются. */
+.kevin-overlay {
+  position: absolute;
+  z-index: 5;
+  left: -7%;
+  bottom: 0;
+  width: 38%;
+  height: auto;
+  max-height: 20%;
+  object-fit: contain;
+  object-position: left bottom;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 700px) {
+  .page-wrap { padding: 24px 0; }
+  .advent-page {
+    width: min( min(100vw - 48px, 540px), calc((100svh - 48px) * 9 / 16));
+    box-shadow: 0 16px 60px rgb(0 0 0 / 28%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland-overlay,
+  .snowfall-overlay,
+  .garland-animation,
+  .snowfall-animation { display: none; }
+}
+
+/* Невидимая кликабельная область поверх CTA на первой странице. */
+.cta-link {
+  position: absolute;
+  z-index: 8;
+  left: 14%;
+  top: 73.2%;
+  width: 72%;
+  height: 9.7%;
+  border-radius: 999px;
+  color: transparent;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cta-link:focus-visible {
+  outline: 3px solid #fff0b0;
+  outline-offset: 4px;
+}
+
+
+/* Вторая страница — размеры и позиции перенесены из утверждённого Figma-фрейма 1080×1920. */
+.instructions-page {
+  background: #980600;
+  color: #fce199;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+               "Segoe UI", Arial, sans-serif;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.instructions-title,
+.instructions-subtitle,
+.steps-list,
+.conditions-title,
+.social-links,
+.kevin-pizza-overlay,
+.snowfall-animation {
+  position: absolute;
+}
+
+.instructions-title {
+  z-index: 2;
+  left: 6.667%;
+  top: 14.948%;
+  width: 86.666%;
+  height: 5.42%;
+  margin: 0;
+  color: #fce199;
+  text-align: center;
+  font-size: 5.741cqw;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.instructions-subtitle {
+  z-index: 2;
+  left: 6.667%;
+  top: 21.667%;
+  width: 86.666%;
+  height: 2.14%;
+  margin: 0;
+  color: #fce199;
+  text-align: center;
+  font-size: 3.148cqw;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.steps-list {
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.step-card {
+  position: absolute;
+  left: 6.667%;
+  width: 86.666%;
+  height: 9.792%;
+  border-radius: 2.4cqw;
+  background: #fce199;
+  color: #950402;
+  overflow: hidden;
+}
+
+.step-card--one { top: 25.104%; }
+.step-card--two { top: 36.198%; }
+.step-card--three { top: 47.292%; }
+
+.step-number {
+  position: absolute;
+  left: 2.99%;
+  top: 32.18%;
+  width: 9.4%;
+  color: #950402;
+  font-size: 5.185cqw;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.step-copy {
+  position: absolute;
+  left: 14.744%;
+  top: 13.83%;
+  width: 81.2%;
+  min-width: 0;
+}
+
+.step-heading {
+  margin: 0 0 .25cqw;
+  color: #950402;
+  font-size: 3.426cqw;
+  line-height: 1.13;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.step-description {
+  margin: 0;
+  color: #950402;
+  font-size: 2.963cqw;
+  line-height: 1.22;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+
+.conditions-title {
+  z-index: 2;
+  left: 35.324%;
+  top: 59.063%;
+  width: 29.352%;
+  height: 2.188%;
+  margin: 0;
+  color: #fce199;
+  text-align: center;
+  font-size: 3.241cqw;
+  line-height: 1.2;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.social-links {
+  z-index: 3;
+  left: 6.667%;
+  top: 63.229%;
+  width: 86.666%;
+  height: 4.792%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.923%;
+}
+
+.social-link {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25cqw;
+  border-radius: 2.22cqw;
+  color: #fff;
+  text-decoration: none;
+  font-size: 2.778cqw;
+  line-height: 1;
+  font-weight: 700;
+  transition: filter .15s ease, transform .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.social-link--vk { background: #0077ff; }
+.social-link--telegram { background: #229ed9; }
+.social-link svg {
+  width: 3.35cqw;
+  height: 3.35cqw;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+.social-link--vk svg {
+  width: 3.55cqw;
+}
+.social-link.is-placeholder { cursor: default; }
+.social-link.is-placeholder:hover { filter: none; }
+.social-link:hover { filter: brightness(1.06); }
+.social-link:active { transform: scale(.985); }
+.social-link:focus-visible { outline: 3px solid #fff0b0; outline-offset: 4px; }
+
+.kevin-pizza-overlay {
+  z-index: 2;
+  left: 35.37%;
+  top: 69.375%;
+  width: 69.07%;
+  height: 30.16%;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.snowfall-animation {
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  opacity: .88;
+  pointer-events: none;
+}
+
+.garland-animation {
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+@media (min-width: 700px) {
+  .instructions-page { box-shadow: 0 16px 60px rgb(0 0 0 / 28%); }
+}
+
+@media (max-width: 360px) {
+  .step-copy { width: 82%; }
+  .step-heading { font-size: 3.3cqw; }
+  .step-description { font-size: 2.85cqw; }
+  .social-link { font-size: 2.65cqw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garland-overlay,
+  .snowfall-overlay,
+  .garland-animation,
+  .snowfall-animation { display: none; }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#980600">
+  <meta name="description" content="Five Star Advent — каждый день открывай новое окошко и забирай промокод на бесплатное блюдо.">
+  <title>Five Star Advent</title>
+  <link rel="preload" as="image" href="assets/first-page-poster.png">
+  <link rel="preload" as="video" href="assets/calendar-opening.mp4" type="video/mp4">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-wrap">
+    <section class="advent-page" aria-label="Five Star Advent — адвент-календарь">
+      <!-- Основной макет: фон, заголовок, еловая ветка, Кевин и CTA. -->
+      <img
+        class="poster"
+        src="assets/first-page-poster.png"
+        alt="Five Star Advent. Каждый день открывай новое окошко и забирай промокод на бесплатное блюдо."
+        fetchpriority="high"
+      >
+
+      <!-- Видео наложено только на область календаря. Оно проигрывается один раз
+           и остаётся на последнем кадре с открытыми окошками. -->
+      <video
+        class="calendar-animation"
+        id="calendarAnimation"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        aria-label="Окошки адвент-календаря открываются"
+      >
+        <source src="assets/calendar-opening.mp4" type="video/mp4">
+      </video>
+
+      <!-- Снегопад — прозрачный зацикленный видеослой поверх макета. -->
+      <video
+        class="snowfall-overlay"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      >
+        <source src="assets/snow-overlay.webm" type="video/webm">
+      </video>
+
+      <!-- Разноцветная гирлянда — отдельный прозрачный видеослой только над верхней елью. -->
+      <video
+        class="garland-overlay"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      >
+        <source src="assets/garland-lights-alpha.webm" type="video/webm">
+      </video>
+
+      <!-- Кевин — отдельный прозрачный слой поверх всех элементов страницы.
+           Его можно двигать и масштабировать независимо от фонового макета. -->
+      <img
+        class="kevin-overlay"
+        src="assets/kevin.png"
+        alt="Кевин с удивлённым выражением лица"
+        draggable="false"
+      >
+
+      <a class="cta-link" href="instructions.html" aria-label="Как забрать промокод"></a>
+
+      <span class="sr-only" id="animationStatus" aria-live="polite">Календарь готовится к открытию</span>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
